@@ -4,7 +4,7 @@ p5.js mini projects by Aitole Nurakhan, with live sketches, source code, and pro
 
 [**Open the portfolio**](https://kden41999.github.io/creative-coding-coursework/)
 
-![Luma Dance Party](projects/mini-project-07/assets/luma.png)
+![Creative Coding Lab coursework](assets/coursework-overview.png)
 
 ## Projects
 
