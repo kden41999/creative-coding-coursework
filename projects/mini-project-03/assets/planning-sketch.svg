@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#f5f0e6"/>
+  <text x="50" y="62" fill="#172c35" font-family="Comic Sans MS, Bradley Hand, cursive" font-size="30">STUDIES IN MOTION: PLANNING</text>
+  <text x="50" y="96" fill="#496068" font-family="monospace" font-size="16">Three systems. Three moods. Two motion types in each.</text>
+  <g>
+    <rect x="45" y="130" width="350" height="460" rx="12" fill="#fffdf8" stroke="#172c35" stroke-width="2"/>
+    <rect x="425" y="130" width="350" height="460" rx="12" fill="#fffdf8" stroke="#172c35" stroke-width="2"/>
+    <rect x="805" y="130" width="350" height="460" rx="12" fill="#071226" stroke="#172c35" stroke-width="2"/>
+  </g>
+  <g stroke="#172c35" stroke-width="1" opacity=".12">
+    <path d="M75 180V520M115 180V520M155 180V520M195 180V520M235 180V520M275 180V520M315 180V520M355 180V520"/>
+    <path d="M65 190H375M65 230H375M65 270H375M65 310H375M65 350H375M65 390H375M65 430H375M65 470H375M65 510H375"/>
+  </g>
+  <text x="70" y="172" fill="#dc6b59" font-family="monospace" font-size="16">01 / RESTLESS</text>
+  <text x="450" y="172" fill="#375ba8" font-family="monospace" font-size="16">02 / TIDE</text>
+  <text x="830" y="172" fill="#75ffda" font-family="monospace" font-size="16">03 / ORBIT</text>
+  <path d="M120 270Q220 170 300 300T260 470" fill="none" stroke="#dc6b59" stroke-width="3" stroke-dasharray="7 7" opacity=".6"/>
+    <circle cx="285" cy="300" r="27" fill="#dc6b59"/>
+      <line x1="65" y1="520" x2="375" y2="520" stroke="#172c35" stroke-width="3"/>
+  <path d="M450 355C480 245 510 245 540 355S600 465 630 355S690 245 750 355" fill="none" stroke="#375ba8" stroke-width="4"/>
+  <path d="M450 450C480 390 510 390 540 450S600 510 630 450S690 390 750 450" fill="none" stroke="#dc6b59" stroke-width="3" opacity=".65"/>
+  <g fill="#375ba8">
+    <circle cx="450" cy="355" r="13"/><circle cx="540" cy="355" r="13"/><circle cx="630" cy="355" r="13"/><circle cx="750" cy="355" r="13"/>
+  </g>
+  <g fill="#dc6b59">
+    <circle cx="450" cy="450" r="9"/><circle cx="540" cy="450" r="9"/><circle cx="630" cy="450" r="9"/><circle cx="750" cy="450" r="9"/>
+  </g>
+  <g fill="none" stroke="#dce8df" stroke-width="2" opacity=".55">
+    <circle cx="980" cy="365" r="65"/><circle cx="980" cy="365" r="110"/><circle cx="980" cy="365" r="150"/>
+  </g>
+  <path d="M980 365m-110 0a110 110 0 1 0 220 0a110 110 0 1 0-220 0" fill="none" stroke="#75ffda" stroke-width="4" stroke-dasharray="8 8" opacity=".55"/>
+  <circle cx="1068" cy="302" r="15" fill="#75ffda"/>
+  <circle cx="872" cy="400" r="12" fill="#eeb149"/>
+  <circle cx="1110" cy="410" r="10" fill="#ef8574"/>
+  <g font-family="monospace" font-size="14">
+    <text x="70" y="555" fill="#172c35">speed + acceleration</text>
+    <text x="450" y="555" fill="#172c35">travel + sine wave</text>
+    <text x="830" y="555" fill="#dce8df">angle + pulsing radius</text>
+  </g>
+  <g font-family="Comic Sans MS, Bradley Hand, cursive" font-size="20" fill="#172c35">
+    <text x="70" y="620">Pressure and restlessness</text>
+    <text x="450" y="620">Breathing and rhythm</text>
+    <text x="830" y="620">Harmony and return</text>
+  </g>
+  <text x="50" y="668" fill="#496068" font-family="monospace" font-size="15">Random starts, speeds, phases, and radii. Press R for a new variation.</text>
+</svg>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Mote, an original generative pond creature with pulsing body parts and swinging fins."><meta name="theme-color" content="#172c35"><link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-05/"><title>Mote | Mini Project 05</title><link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="../../index.html#projects" aria-current="page">Projects</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 05</span></nav><p class="eyebrow">Creature Prototype</p><h1 class="project-title">Mote, the Tidekeeper</h1><p class="project-subtitle">A small pond creature with a pulsing body, four swinging fins, and a habit of getting excited.</p></div></section>
+    <nav class="action-nav"><a href="#sketch"><strong>01 · Live Creature</strong><span>Meet Mote</span></a><a href="#documentation"><strong>02 · Documentation</strong><span>Concept and code</span></a><a href="#process"><strong>03 · Process</strong><span>Reflection and animation</span></a><a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-05/sketch.js" target="_blank" rel="noopener"><strong>04 · Source Code</strong><span>Open sketch.js</span></a></nav>
+
+    <section class="stage-section container sketch-single" id="sketch"><div class="sketch-window"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>mote / sketch.js</span><span>800 × 500</span></div><div id="sketch-container" aria-label="Mote, a glowing pond creature with a pulsing body and four moving fins"></div><div class="sketch-caption"><span class="live-pill">Live p5.js creature</span><span>Move, hold, or click the mouse to see different responses.</span></div></div><div class="control-strip"><div><strong>Mouse move</strong><span>Gentle tilt</span></div><div><strong>Hold mouse</strong><span>Faster fins and growth</span></div><div><strong>Click once</strong><span>New spot sizes</span></div><div><strong>Time</strong><span>Bob and pulse</span></div></div></section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p><h2>A small creature learning to move.</h2>
+        <p class="doc-intro">Mote is an imaginary pond organism built from a pointed soft body and four ribbon-like fins. Its body gently bobs and changes size, while the fins swing out of phase. I wanted it to feel calm most of the time and suddenly lively when someone interacts with it. The spots change with one click, while holding the mouse changes its energy.</p>
+        <div class="visual-pair"><figure><img src="assets/mote.png" alt="Mote creature in a dark pond" width="800" height="500" loading="lazy"><figcaption>Mote in its calm state.</figcaption></figure><figure><img src="assets/mote.gif" alt="Animation of Mote moving and responding to the mouse" width="800" height="500" loading="lazy"><figcaption>Bobbing, pulsing, and fin movement.</figcaption></figure></div>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p><h2>How the creature is organized.</h2>
+        <p><code>draw()</code> only calls <code>drawCreature()</code>. Inside that function, I move the origin to Mote's center. Every body coordinate is relative to <code>(0, 0)</code>, which makes the whole creature easier to move and rotate.</p>
+        <pre><code>push();
+let bob = sin(frameCount * 0.025) * 10;
+translate(width / 2, 220 + bob);
+rotate(map(mouseX, 0, width, -0.12, 0.12));
+drawFin(-0.55, 0);
+drawFin(-0.18, 1.5);
+drawFin(0.18, 3);
+drawFin(0.55, 4.5);
+push();
+scale(pulse);
+drawBody();
+pop();
+pop();</code></pre>
+        <h3>One reusable fin function</h3><p><code>angle</code> controls where the fin points. <code>phase</code> shifts its sine wave so the fins do not all swing together. <code>push()</code> and <code>pop()</code> keep each fin's rotation separate.</p>
+        <pre><code>function drawFin(angle, phase) {
+  push();
+  rotate(angle + sin(frameCount * 0.05 * energy + phase) * 0.22);
+  noStroke();
+  fill(99, 177, 157, 190);
+  beginShape();
+  vertex(-11, 35); vertex(11, 35); vertex(9, 105);
+  vertex(0, 140); vertex(-9, 105);
+  endShape(CLOSE);
+  pop();
+}</code></pre>
+        <h3>Hold and click are different</h3><p><code>mouseIsPressed</code> is checked continuously in <code>drawCreature()</code>. It doubles fin speed and enlarges the body while the button is held. <code>mousePressed()</code> runs once per click and only changes the spot size.</p>
+        <pre><code>function mousePressed() {
+  spotSize = random(5, 12);
+}</code></pre>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Reflection</p><h2>What the transformations changed.</h2>
+        <div class="reflection-item"><h3>When and why did I use translate(), push(), and pop()?</h3><p><code>translate()</code> places Mote's local origin at the center of the canvas. I use <code>push()</code> before transforming the whole creature or one body part, then <code>pop()</code> to return to the previous state. The main thing I had to watch was accumulation. A rotation intended for one fin could also affect the body and later fins without that separation.</p></div>
+        <div class="reflection-item"><h3>How did I use User-Defined Functions and parameters?</h3><p><code>drawCreature()</code> organizes the scene, <code>drawBody()</code> draws the central form, and <code>drawFin(angle, phase)</code> handles all four limbs. The angle parameter sets the fin's base direction, and phase shifts its rhythm. I chose those two because I wanted related but non-identical gestures without writing four separate functions.</p></div>
+        <div class="reflection-item"><h3>How did these techniques improve Mote?</h3><p>The same fin function can be reused with four different calls, so changing one vertex list changes every fin. Transformations let the creature tilt, bob, and pulse without rewriting its coordinates. This made the code shorter and made the motion easier to adjust independently.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits"><p class="eyebrow">Credits</p><h2>Sources.</h2><p>Course brief and lessons: <em>Creature Prototype</em>, <em>Transformation</em>, <em>Functions</em>, and <em>mouseIsPressed vs. mousePressed()</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>. The creature design and drawings were made from original geometric shapes.</p></section>
+      <nav class="project-footer-nav"><a href="../mini-project-04/">← Previous: Mini Project 04</a><a href="../mini-project-06/">Next: Mini Project 06 →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 05 · Mote, the Tidekeeper</strong>Creature Prototype, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="sketch.js">p5.js source</a></div></div></footer>
+  <script src="p5.min.js"></script><script src="sketch.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

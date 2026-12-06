@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blueprint of Me, a geometric p5.js self-portrait with right-swept hair, headphones, and cursor-following eyes.">
+  <meta name="theme-color" content="#172c35">
+  <link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-01/">
+  <title>Blueprint of Me | Mini Project 01</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Creative coding portfolio home">
+        <span class="brand-mark">A/N</span>
+        <span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../index.html#projects" aria-current="page">Projects</a>
+        <a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero compact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 01</span></nav>
+        <p class="eyebrow">Drawing with Code</p>
+        <h1 class="project-title">Blueprint of Me</h1>
+        <p class="project-subtitle">A geometric self-portrait about logic, imagination, and the small details that make a likeness personal.</p>
+      </div>
+    </section>
+
+    <nav class="action-nav" aria-label="Project sections">
+      <a href="#sketch"><strong>01 · Live Sketch</strong><span>View the portrait</span></a>
+      <a href="#documentation"><strong>02 · Documentation</strong><span>Concept, code, reflection</span></a>
+      <a href="#process"><strong>03 · Process</strong><span>Plans and changes</span></a>
+      <a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-01/sketch.js" target="_blank" rel="noopener"><strong>04 · Source Code</strong><span>Open sketch.js on GitHub</span></a>
+    </nav>
+
+    <section class="stage-section container sketch-single" id="sketch" aria-label="Live p5.js sketch">
+      <div class="sketch-window">
+        <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>blueprint-of-me / sketch.js</span><span>900 × 900</span></div>
+        <div id="sketch-container" aria-label="Geometric self-portrait with right-swept hair and cursor-following eyes"></div>
+        <div class="sketch-caption"><span class="live-pill">Live p5.js sketch</span><span>Move your cursor across the canvas. The eyes will follow.</span></div>
+      </div>
+      <div class="control-strip" aria-label="Sketch controls">
+        <div><strong>Mouse move</strong><span>Change the gaze</span></div>
+        <div><strong>Shapes</strong><span>Build the portrait</span></div>
+        <div><strong>RGB variables</strong><span>Hold the palette</span></div>
+        <div><strong>Drawing order</strong><span>Layer the details</span></div>
+      </div>
+    </section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p>
+        <h2>Two sides of how I think.</h2>
+        <p class="doc-intro"><em>Blueprint of Me</em> is a self-portrait built from simple shapes. The left side uses graph paper and a small equation to represent logic. The right side uses orbital lines, a sun, and stars to represent imagination. My right-swept hair, headphones, and the circle-and-square emblem make the figure more personal. As a small challenge, I made the eyes follow the cursor.</p>
+
+        <div class="visual-pair">
+          <figure><img src="assets/planning-sketch.png" alt="Digital planning sketch for the self-portrait" width="1200" height="1200" loading="lazy"><figcaption>My digital planning sketch.</figcaption></figure>
+          <figure><img src="assets/final-portrait.png" alt="Finished self-portrait without glasses and with right-swept hair" width="900" height="900" loading="lazy"><figcaption>The finished p5.js portrait.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p>
+        <h2>How the portrait works.</h2>
+        <p>I used <code>createCanvas(900, 900)</code> for a square frame and <code>angleMode(DEGREES)</code> to make the arcs easier to read. The two background colors are written directly as RGB values.</p>
+        <pre><code>fill(225, 237, 231);
+rect(0, 0, width / 2, height);
+fill(244, 222, 205);
+rect(width / 2, 0, width / 2, height);</code></pre>
+
+        <h3>Shapes and drawing order</h3>
+        <p>The face and jacket use ellipses, and the headphones combine an arc with rounded rectangles. New shapes cover earlier shapes, so I draw the back hair first and the facial details later.</p>
+        <pre><code>back hair → ears → face → front hair → features</code></pre>
+        <p>The front hair is a set of connected points. Its uneven hairline and separate comb lines create the right-side sweep.</p>
+        <pre><code>beginShape();
+vertex(296, 350); vertex(286, 286); vertex(335, 199);
+vertex(388, 174); vertex(448, 163); vertex(512, 172);
+vertex(565, 200); vertex(600, 243); vertex(614, 296);
+vertex(606, 350); vertex(557, 291); vertex(525, 273);
+vertex(488, 272); vertex(449, 286); vertex(409, 304);
+vertex(370, 319); vertex(333, 344);
+endShape(CLOSE);</code></pre>
+
+        <h3>Fill, stroke, and repetition</h3>
+        <p><code>fill()</code> colors the inside of a shape. <code>stroke()</code> draws its outline. The eyes need filled shapes, while the eyebrows and nose use only strokes. One short loop creates the background grid without writing every line separately.</p>
+        <pre><code>for (let i = 0; i <= height; i += 45) {
+  if (i <= width / 2) line(i, 0, i, height);
+  line(0, i, width / 2, i);
+}</code></pre>
+
+        <h3>Cursor-following eyes</h3>
+        <p><code>map()</code> converts the cursor position into a small pupil offset. The conditional keeps the eyes centered until the cursor enters the canvas.</p>
+        <pre><code>gazeX = 0;
+gazeY = 0;
+if (mouseX > 0 && mouseX < width && mouseY > 0 && mouseY < height) {
+  gazeX = map(mouseX, 0, width, -8, 8);
+  gazeY = map(mouseY, 0, height, -3, 3);
+}</code></pre>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Changes</p>
+        <h2>What I adjusted.</h2>
+        <p>I started with the large shapes and added details only after the proportions worked. One background caption ended up behind the jacket, so I removed it. I also added a boundary check for the eyes after noticing that the default cursor position could pull them into a corner.</p>
+        <p>The most important revision was personal. I removed the glasses because I do not wear them and replaced the original fringe with hair swept to the right. That made the portrait a more accurate representation of me.</p>
+                <figure class="figure-small"><img src="assets/interaction-demo.gif" alt="Animation of the self-portrait's eyes following the mouse" width="700" height="700" loading="lazy"><figcaption>The optional interaction in the finished portrait.</figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="reflection">
+        <p class="eyebrow">Documentation · Reflection</p>
+        <h2>Reflection prompts.</h2>
+        <div class="reflection-item"><h3>How did I use exploratory programming?</h3><p>I changed a small group of coordinates or colors, ran the sketch, and looked at the result. This helped me fix overlaps, adjust the eye movement, and decide when a detail should be removed rather than repaired.</p></div>
+        <div class="reflection-item"><h3>How is code different from conventional image-making?</h3><p>A pencil makes a mark directly. Code describes the mark first. That extra step takes more planning, but it also makes repetition, exact alignment, global color changes, and interaction possible.</p></div>
+        <div class="reflection-item"><h3>What was easier on paper, and what was challenging in code?</h3><p>Paper was easier for quick silhouettes and loose changes. Code was harder when a shape was valid but appeared in the wrong layer or position. I worked through that by using the planning sketch, checking the p5.js reference, and testing small edits.</p></div>
+        <div class="reflection-item"><h3>What was easier in code?</h3><p>The grid was much faster with a loop. Circles and rectangles gave me precise alignment, and reusing a small set of RGB values kept the colors consistent. I could also revise the hair without erasing the rest of the portrait.</p></div>
+        <div class="reflection-item"><h3>What makes the portrait personal?</h3><p>The split background represents logic and imagination. The headphones and circle-and-square emblem add repeated personal symbols. Most importantly, the right-swept hair and lack of glasses connect the stylized figure to my actual appearance.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits">
+        <p class="eyebrow">Credits</p>
+        <h2>Sources.</h2>
+        <p>Course brief and documentation guidance: <em>Drawing with Code</em> and <em>Documentation 101 @IMA</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>.</p>
+      </section>
+
+      <nav class="project-footer-nav" aria-label="Adjacent projects">
+        <a href="../../index.html#projects">← Back to all projects</a>
+        <a href="../mini-project-02/">Next: Mini Project 02 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 01 · Blueprint of Me</strong>Drawing with Code, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="sketch.js">p5.js source</a></div></div></footer>
+
+  <script src="p5.min.js"></script>
+  <script src="sketch.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

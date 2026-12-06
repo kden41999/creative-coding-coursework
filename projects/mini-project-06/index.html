@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Pip and the Firefly, a living sketch with two original hand-drawn frame animations."><meta name="theme-color" content="#172c35"><link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-06/"><title>Pip and the Firefly | Mini Project 06</title><link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="../../index.html#projects" aria-current="page">Projects</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 06</span></nav><p class="eyebrow">Living Sketches</p><h1 class="project-title">Pip and the Firefly</h1><p class="project-subtitle">Two original hand-drawn characters come to life in a short night-time scene.</p></div></section>
+    <nav class="action-nav"><a href="#sketch"><strong>01 · Live Scene</strong><span>Watch the night walk</span></a><a href="#documentation"><strong>02 · Documentation</strong><span>Concept and code</span></a><a href="#process"><strong>03 · Process</strong><span>Frames and reflection</span></a><a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-06/sketch.js" target="_blank" rel="noopener"><strong>04 · Source Code</strong><span>Open sketch.js</span></a></nav>
+
+    <section class="stage-section container sketch-single" id="sketch"><div class="sketch-window"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>pip-and-firefly / sketch.js</span><span>800 × 500</span></div><div id="sketch-container" aria-label="Pip walking through a night meadow while a firefly follows the cursor"></div><div class="sketch-caption"><span class="live-pill">Live p5.js scene</span><span>Move your cursor to guide the firefly and help Pip catch up.</span></div></div><div class="control-strip"><div><strong>Pip</strong><span>Four walking frames</span></div><div><strong>Firefly</strong><span>Four wing frames</span></div><div><strong>Mouse move</strong><span>Guide the firefly</span></div><div><strong>Proximity</strong><span>Pip hops when close</span></div></div></section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p><h2>A small night walk.</h2>
+        <p class="doc-intro">Pip is a small walking creature trying to catch a firefly. The firefly moves on its own until someone guides it with the cursor. When Pip gets close, it starts hopping instead of only walking. I drew both characters as four-frame digital sequences rather than building them from p5.js shapes, so the scene keeps the uneven feeling of hand-drawn lines.</p>
+        <div class="visual-pair"><figure><img src="assets/scene.png" alt="Pip and the firefly in a dark meadow" width="800" height="500" loading="lazy"><figcaption>A frame from the finished scene.</figcaption></figure><figure><img src="assets/scene.gif" alt="Animation of Pip walking and the firefly flapping" width="800" height="500" loading="lazy"><figcaption>The two frame animations with movement.</figcaption></figure></div>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p><h2>How the drawings become animation.</h2>
+        <p>Each character has an array of four images. The loop builds the file paths, and <code>Promise.all()</code> waits until every frame is ready before the scene begins.</p>
+        <pre><code>for (let i = 0; i < 4; i++) {
+  pipPromises.push(loadImage("assets/pip-" + i + ".png"));
+  flyPromises.push(loadImage("assets/firefly-" + i + ".png"));
+}
+pipFrames = await Promise.all(pipPromises);
+fireflyFrames = await Promise.all(flyPromises);</code></pre>
+        <p><code>floor()</code> turns time into a whole-number array index. The modulo operator returns each sequence to frame zero after the last drawing.</p>
+        <pre><code>let pipFrame = floor(frameCount / 7) % pipFrames.length;
+let flyFrame = floor(frameCount / 3) % fireflyFrames.length;
+image(fireflyFrames[flyFrame], flyX, flyY, 130, 130);
+image(pipFrames[pipFrame], pipX, pipY, 160, 160);</code></pre>
+        <p>Position variables create the rest of the behavior. Pip moves horizontally and wraps around the edge. The firefly uses the cursor position when it is inside the canvas. A distance check changes Pip's vertical motion when the two characters are close.</p>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Frames and reflection</p><h2>From small changes to motion.</h2>
+        <figure><img src="assets/frame-sheet.png" alt="Four walking frames of Pip and four wing frames of the firefly" width="1000" height="600" loading="lazy"><figcaption>My original digital frame drawings. Each object changes slightly from frame to frame.</figcaption></figure>
+        <div class="reflection-item"><h3>What were the benefits of arrays?</h3><p>Arrays keep every frame sequence in one place. I can use an index to choose the current drawing instead of writing a separate conditional for each image. Changing the animation speed or adding another frame only requires a small change.</p></div>
+        <div class="reflection-item"><h3>How is external media different from p5.js shapes?</h3><p>Basic shapes are precise and easy to adjust through coordinates, but they can feel uniform. External drawings preserve small irregularities in the lines. The tradeoff is that images need paths, loading, and sizing, while p5.js shapes can be changed immediately in code.</p></div>
+        <div class="reflection-item"><h3>Can predefined images or audio still make generative art?</h3><p>Yes. The media is material, not the whole artwork. The artist can still decide its sequence, timing, position, scale, and response to the viewer. In this scene, the frames are fixed, but their order, movement, and proximity-based behavior create the animated result.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits"><p class="eyebrow">Credits</p><h2>Sources.</h2><p>Course brief and lessons: <em>Living Sketches</em> and <em>Images</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>. The supplied ZIP informed the loading structure. Its example images and scene code were not included. All eight character drawings were created digitally for this project.</p></section>
+      <nav class="project-footer-nav"><a href="../mini-project-05/">← Previous: Mini Project 05</a><a href="../../index.html#projects">Back to all projects →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 06 · Pip and the Firefly</strong>Living Sketches, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="sketch.js">p5.js source</a></div></div></footer>
+  <script src="p5.min.js"></script><script src="sketch.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

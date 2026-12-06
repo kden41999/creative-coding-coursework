@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Nocturne Patterns, three generative landscape studies with loops, sine, randomness, and noise."><meta name="theme-color" content="#172c35"><link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-04/"><title>Nocturne Patterns | Mini Project 04</title><link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="../../index.html#projects" aria-current="page">Projects</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 04</span></nav><p class="eyebrow">Generative Landscapes & Patterns</p><h1 class="project-title">Nocturne Patterns</h1><p class="project-subtitle">A small night habitat built from strict repetition and organic variation.</p></div></section>
+    <nav class="action-nav"><a href="#sketches"><strong>01 · Live Sketches</strong><span>Meadow, Ripples, Fireflies</span></a><a href="#variations"><strong>02 · Nine Variations</strong><span>Browse the image set</span></a><a href="#documentation"><strong>03 · Documentation</strong><span>Code and reflection</span></a><a href="https://github.com/kden41999/creative-coding-coursework/tree/main/projects/mini-project-04" target="_blank" rel="noopener"><strong>04 · Source Files</strong><span>Browse the project folder</span></a></nav>
+
+    <section class="section container" id="sketches">
+      <div class="section-heading"><div><p class="eyebrow">Three sketches · 800 × 500</p><h2>One habitat.<br>Three structures.</h2></div><p>Each sketch uses a different way to place repeated elements. Click a canvas to generate and download a new version.</p></div>
+      <div class="motion-grid">
+        <article class="motion-card"><a href="meadow.html"><img src="assets/meadow-2.png" alt="Meadow grid pattern" width="800" height="500" loading="lazy"></a><div class="motion-info"><p class="eyebrow">Grid + noise</p><h3>Meadow</h3><p>Repeated stems with organic height and sway.</p><div class="project-links"><a href="meadow.html">Run sketch</a><a href="sketch-meadow.js">Source</a></div></div></article>
+        <article class="motion-card"><a href="ripples.html"><img src="assets/ripples-2.png" alt="Ripples radial pattern" width="800" height="500" loading="lazy"></a><div class="motion-info"><p class="eyebrow">Radial + sine + noise</p><h3>Ripples</h3><p>Concentric dots with an uneven radial distance.</p><div class="project-links"><a href="ripples.html">Run sketch</a><a href="sketch-ripples.js">Source</a></div></div></article>
+        <article class="motion-card"><a href="fireflies.html"><img src="assets/fireflies-2.png" alt="Fireflies random night pattern" width="800" height="500" loading="lazy"></a><div class="motion-info"><p class="eyebrow">Random + noise</p><h3>Fireflies</h3><p>Scattered lights with organic size and brightness.</p><div class="project-links"><a href="fireflies.html">Run sketch</a><a href="sketch-fireflies.js">Source</a></div></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="variations">
+      <div class="section-heading"><div><p class="eyebrow">Nine required images</p><h2>Variation without losing identity.</h2></div><p>Each row uses the same three noise seeds, 11, 47, and 93. Open an image to view it at full size.</p></div>
+      <div class="variation-grid">
+        <figure><a href="assets/meadow-1.png"><img src="assets/meadow-1.png" alt="Meadow variation with noise seed 11" width="800" height="500" loading="lazy"></a><figcaption>Meadow 01 · Seed 11</figcaption></figure>
+        <figure><a href="assets/meadow-2.png"><img src="assets/meadow-2.png" alt="Meadow variation with noise seed 47" width="800" height="500" loading="lazy"></a><figcaption>Meadow 02 · Seed 47</figcaption></figure>
+        <figure><a href="assets/meadow-3.png"><img src="assets/meadow-3.png" alt="Meadow variation with noise seed 93" width="800" height="500" loading="lazy"></a><figcaption>Meadow 03 · Seed 93</figcaption></figure>
+        <figure><a href="assets/ripples-1.png"><img src="assets/ripples-1.png" alt="Ripples variation with noise seed 11" width="800" height="500" loading="lazy"></a><figcaption>Ripples 01 · Seed 11</figcaption></figure>
+        <figure><a href="assets/ripples-2.png"><img src="assets/ripples-2.png" alt="Ripples variation with noise seed 47" width="800" height="500" loading="lazy"></a><figcaption>Ripples 02 · Seed 47</figcaption></figure>
+        <figure><a href="assets/ripples-3.png"><img src="assets/ripples-3.png" alt="Ripples variation with noise seed 93" width="800" height="500" loading="lazy"></a><figcaption>Ripples 03 · Seed 93</figcaption></figure>
+        <figure><a href="assets/fireflies-1.png"><img src="assets/fireflies-1.png" alt="Fireflies variation with noise seed 11" width="800" height="500" loading="lazy"></a><figcaption>Fireflies 01 · Seed 11</figcaption></figure>
+        <figure><a href="assets/fireflies-2.png"><img src="assets/fireflies-2.png" alt="Fireflies variation with noise seed 47" width="800" height="500" loading="lazy"></a><figcaption>Fireflies 02 · Seed 47</figcaption></figure>
+        <figure><a href="assets/fireflies-3.png"><img src="assets/fireflies-3.png" alt="Fireflies variation with noise seed 93" width="800" height="500" loading="lazy"></a><figcaption>Fireflies 03 · Seed 93</figcaption></figure>
+      </div>
+    </section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept and code</p><h2>Repetition with room for surprise.</h2>
+        <p class="doc-intro">I wanted these patterns to feel like parts of the same quiet habitat. The meadow gives it ground, the ripples give it water, and the fireflies give it air. A small creature could move through all three. The grid, rings, and random points provide structure, while noise changes the details so the landscape does not feel stamped out.</p>
+        <h3>Meadow: nested loops and noise</h3><p>The outer loop moves down the rows and the inner loop moves across them. Noise controls stem height and horizontal sway.</p>
+        <pre><code>let n = noise(x * 0.015, y * 0.015, seed);
+let h = map(n, 0, 1, 12, 55);
+let sway = map(noise(x * 0.02 + seed, y * 0.02), 0, 1, -7, 7);
+line(x, y, x + sway, y - h);</code></pre>
+        <h3>Ripples: sine and noise together</h3><p>Radius and angle place each dot. Sine adds a regular wave while noise adds a smaller organic displacement.</p>
+        <pre><code>let warp = sin(angle * 3 + radius) * 8 + noise(angle * 0.03, radius * 0.02, seed) * 18;
+let x = width / 2 + cos(angle) * (radius + warp);
+let y = 265 + sin(angle) * (radius + warp) * 0.55;</code></pre>
+        <h3>Fireflies: random positions and organic glow</h3><p>Random coordinates prevent a grid from forming. Noise still connects size and brightness to the position, so the result feels less arbitrary.</p>
+        <pre><code>let n = noise(x * 0.01, y * 0.01, seed);
+let size = map(n, 0, 1, 2, 9);
+let brightness = map(n, 0, 1, 70, 230);</code></pre>
+      </section>
+
+      <section class="doc-section" id="reflection">
+        <p class="eyebrow">Documentation · Reflection</p><h2>What the nine images taught me.</h2>
+        <div class="reflection-item"><h3>How do the patterns relate to my creature?</h3><p>The variations feel like different moods of one place rather than separate locations. That gives my creature a recognizable home with changing details. The darker water and sky feel quiet, while the meadow adds a more ordered and sheltered space.</p></div>
+        <div class="reflection-item"><h3>How is observational drawing different from programming?</h3><p>When drawing by hand, I change each mark directly. With code, I design the rules that make the marks. The common part is observation. In both cases I look carefully, notice what feels wrong, and adjust. Running the sketch becomes another form of looking.</p></div>
+        <div class="reflection-item"><h3>Which properties changed during iteration?</h3><p>I changed position, grid spacing, radius, angle, stem height, sway, dot size, brightness, and noise seed. Small changes had different effects. The grid kept its identity even with new heights, while changing the ripple warp affected the whole radial structure.</p></div>
+        <div class="reflection-item"><h3>What makes a good generative pattern?</h3><p>A good pattern has a clear structure and controlled variation. There has to be enough repetition to recognize the idea, but enough surprise to make another look worthwhile. A limited palette and related shapes help the variations feel intentional rather than random.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits"><p class="eyebrow">Credits</p><h2>Sources.</h2><p>Course brief and lessons: <em>Generative Landscapes & Patterns</em>, <em>Loops</em>, <em>While Loops</em>, and <em>Oscillation: Noise</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>.</p></section>
+      <nav class="project-footer-nav"><a href="../mini-project-03/">← Previous: Mini Project 03</a><a href="../mini-project-05/">Next: Mini Project 05 →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 04 · Nocturne Patterns</strong>Generative Landscapes & Patterns, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="https://github.com/kden41999/creative-coding-coursework/tree/main/projects/mini-project-04" target="_blank" rel="noopener">Project source ↗</a></div></div></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orbit, a generative motion study combining angular movement and sine oscillation.">
+  <title>Orbit | Studies in Motion</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="index.html" aria-current="page">Studies in Motion</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="index.html">Studies in Motion</a><span>/</span><span>Sketch 03</span></nav><p class="eyebrow">Angular motion + oscillation</p><h1 class="project-title">Orbit</h1><p class="project-subtitle">Three lights follow circular paths while their radii expand and contract.</p></div></section>
+    <nav class="action-nav"><a href="index.html#sketches"><strong>All three sketches</strong><span>Back to the series</span></a><a href="restless.html"><strong>Restart: Restless</strong><span>Linear + acceleration</span></a><a href="index.html#documentation"><strong>Documentation</strong><span>Concept and process</span></a><a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-03/sketch-orbit.js" target="_blank" rel="noopener"><strong>Source Code</strong><span>sketch-orbit.js</span></a></nav>
+    <section class="stage-section container sketch-single"><div class="sketch-window"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>orbit / sketch-orbit.js</span><span>900 × 900</span></div><div id="sketch-container" aria-label="Three glowing lights orbiting with pulsing radii and fading trails"></div><div class="sketch-caption"><span class="live-pill">Live p5.js sketch</span><span>Each reset creates new paths and pulse rates.</span></div></div><div class="control-strip"><div><strong>Angular</strong><span>Sine and cosine paths</span></div><div><strong>Oscillation</strong><span>Pulsing radii</span></div><div><strong>Hold mouse</strong><span>Move the center</span></div><div><strong>R</strong><span>New orbits</span></div></div></section>
+  </main>
+  <script src="p5.min.js"></script>
+  <script src="sketch-orbit.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

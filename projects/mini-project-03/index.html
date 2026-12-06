@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three generative motion studies exploring restlessness, rhythm, and harmony through simple p5.js rules.">
+  <meta name="theme-color" content="#172c35">
+  <link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-03/">
+  <title>Studies in Motion | Mini Project 03</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="../../index.html#projects" aria-current="page">Projects</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 03</span></nav><p class="eyebrow">Generative Motion</p><h1 class="project-title">Studies in Motion</h1><p class="project-subtitle">Three small motion systems exploring restlessness, rhythm, and harmony through simple rules and restrained randomness.</p></div></section>
+
+    <nav class="action-nav" aria-label="Project sections"><a href="#sketches"><strong>01 · Live Sketches</strong><span>Three motion studies</span></a><a href="#documentation"><strong>02 · Documentation</strong><span>Concept and code</span></a><a href="#process"><strong>03 · Process</strong><span>Planning and proposal</span></a><a href="https://github.com/kden41999/creative-coding-coursework/tree/main/projects/mini-project-03" target="_blank" rel="noopener"><strong>04 · Source Files</strong><span>Browse the project folder</span></a></nav>
+
+    <section class="section container" id="sketches">
+      <div class="section-heading"><div><p class="eyebrow">Three selected sketches</p><h2>Different rules.<br>Different feelings.</h2></div><p>Each sketch combines at least two motion types. Open one to run it and try its controls.</p></div>
+      <div class="motion-grid">
+        <article class="motion-card">
+          <a href="restless.html"><img src="assets/restless.gif" alt="Restless bouncing balls with fading trails" width="700" height="700" loading="lazy"></a>
+          <div class="motion-info"><p class="eyebrow">Linear + acceleration</p><h3>Restless</h3><p>One body accelerates and bounces, leaving a record of its nervous movement.</p><div class="project-links"><a href="restless.html">Run sketch</a><a href="sketch-restless.js">Source</a></div></div>
+        </article>
+        <article class="motion-card">
+          <a href="tide.html"><img src="assets/tide.gif" alt="Tide circles traveling in a sine wave" width="700" height="700" loading="lazy"></a>
+          <div class="motion-info"><p class="eyebrow">Linear + oscillation</p><h3>Tide</h3><p>A traveling sine pattern turns repetition into a slower breathing rhythm.</p><div class="project-links"><a href="tide.html">Run sketch</a><a href="sketch-tide.js">Source</a></div></div>
+        </article>
+        <article class="motion-card">
+          <a href="orbit.html"><img src="assets/orbit.gif" alt="Orbit lights following pulsing circular paths" width="700" height="700" loading="lazy"></a>
+          <div class="motion-info"><p class="eyebrow">Angular + oscillation</p><h3>Orbit</h3><p>Three lights share a center while pulsing radii keep their paths changing.</p><div class="project-links"><a href="orbit.html">Run sketch</a><a href="sketch-orbit.js">Source</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p>
+        <h2>Simple rules can hold different moods.</h2>
+        <p class="doc-intro">I wanted to see how much emotion could come from a small set of motion rules. <em>Restless</em> feels pressured because its body accelerates and reverses direction. <em>Tide</em> feels calmer because its repeated wave resembles breathing. <em>Orbit</em> feels more harmonious because separate lights keep returning to a shared center. Random values change the starting conditions, but they do not overwhelm the intended mood.</p>
+        <table class="interaction-table"><thead><tr><th>Sketch</th><th>Motion types</th><th>Generative inputs</th></tr></thead><tbody><tr><td>Restless</td><td>Linear movement and acceleration</td><td>Starting positions, speeds, gravity, bounce strength</td></tr><tr><td>Tide</td><td>Linear travel and sine oscillation</td><td>Amplitude, frequency, phase, travel speed</td></tr><tr><td>Orbit</td><td>Angular movement and radius oscillation</td><td>Phase, pulse amount, pulse rate, radius offset</td></tr></tbody></table>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p>
+        <h2>The rule behind each study.</h2>
+        <h3>Restless: change speed, then position</h3>
+        <p>Gravity is added to vertical speed before the new position is calculated. A floor collision gives the ball a new random upward speed.</p>
+        <pre><code>ySpeed = ySpeed + gravity;
+y = y + ySpeed;
+if (y > height - 100 - radius) {
+  y = height - 100 - radius;
+  ySpeed = random(-11, -7);
+}</code></pre>
+
+        <h3>Tide: combine travel and sine</h3>
+        <p><code>travel</code> moves the pattern across the canvas. <code>sin()</code> controls vertical position and circle size. Mouse X changes the amplitude, which reads as breath depth.</p>
+        <pre><code>let x = (i * 75 + travel) % (width + 150) - 75;
+let wave = sin(frameCount * frequency + i * 0.55 + phase);
+let y1 = height * 0.43 + wave * amplitude;
+let size = map(wave, -1, 1, 16, 46);</code></pre>
+
+        <h3>Orbit: combine angles and pulsing radii</h3>
+        <p>Sine and cosine turn an angle into a circular position. A second sine calculation changes the radius, so the path expands and contracts instead of staying fixed.</p>
+        <pre><code>let angle = frameCount * (0.008 + i * 0.004) + phase * (i + 1);
+let radius = baseRadius + sin(frameCount * pulseRate + i) * pulseAmount;
+let x = centerX + cos(angle) * radius;
+let y = centerY + sin(angle) * radius;</code></pre>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Planning and proposal</p>
+        <h2>From motion tests to a shared language.</h2>
+        <figure><img src="assets/planning-sketch.png" alt="Planning sheet for the Restless, Tide, and Orbit motion studies" width="1200" height="700" loading="lazy"><figcaption>The planning sheet connects each motion combination to a mood.</figcaption></figure>
+        <p>I started with the formulas, then changed amplitude, frequency, speed, and transparency while watching the result. The fading trails in Restless and Orbit made time visible. Tide worked better with a clean background because its repeated rhythm was already clear. I kept random values in setup or reset so each run is different without becoming visually chaotic.</p>
+        <h3>Project A proposal</h3>
+        <p>For a larger generative creature, I would combine these studies into a small luminous being that alternates between restless bouncing, tidal breathing, and orbiting companions. Its behavior could become calmer as the viewer stays nearby. These three sketches are the motion vocabulary for that possible next step.</p>
+      </section>
+
+      <section class="doc-section" id="reflection">
+        <p class="eyebrow">Documentation · Reflection</p>
+        <h2>What I learned.</h2>
+        <p><code>frameCount</code> gives every sketch a shared sense of time, but small changes to a formula can create very different behaviors. I also learned that generative work needs editing. Randomness provides variations, while my choices about range, palette, and pacing determine whether the result feels intentional.</p>
+      </section>
+
+      <section class="doc-section" id="credits">
+        <p class="eyebrow">Credits</p>
+        <h2>Sources.</h2>
+        <p>Course brief and lessons: <em>Generative Motion</em>, <em>Animation and Motion</em>, <em>Oscillation: Sine and Cosine</em>, and <em>Math Functions</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>.</p>
+      </section>
+
+      <nav class="project-footer-nav"><a href="../mini-project-02/">← Previous: Mini Project 02</a><a href="../mini-project-04/">Next: Mini Project 04 →</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 03 · Studies in Motion</strong>Generative Motion, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="https://github.com/kden41999/creative-coding-coursework/tree/main/projects/mini-project-03" target="_blank" rel="noopener">Project source ↗</a></div></div></footer>
+</body>
+</html>

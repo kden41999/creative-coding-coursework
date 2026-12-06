@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Night Swim, an interactive p5.js dream portrait with glowing plankton, ripples, and keyboard-controlled colors.">
+  <meta name="theme-color" content="#172c35">
+  <link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-02/">
+  <title>The Night Swim | Mini Project 02</title>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html" aria-label="Creative coding portfolio home">
+        <span class="brand-mark">A/N</span>
+        <span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../index.html#projects" aria-current="page">Projects</a>
+        <a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero compact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 02</span></nav>
+        <p class="eyebrow">Interactive Memories and Dreams</p>
+        <h1 class="project-title">The Night Swim</h1>
+        <p class="project-subtitle">An interactive dream portrait where moving through dark water wakes glowing plankton.</p>
+      </div>
+    </section>
+
+    <nav class="action-nav" aria-label="Project sections">
+      <a href="#sketch"><strong>01 · Live Sketch</strong><span>Play with the portrait</span></a>
+      <a href="#documentation"><strong>02 · Documentation</strong><span>Concept, code, reflection</span></a>
+      <a href="#process"><strong>03 · Process</strong><span>Plans and visual states</span></a>
+      <a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-02/sketch.js" target="_blank" rel="noopener"><strong>04 · Source Code</strong><span>Open sketch.js on GitHub</span></a>
+    </nav>
+
+    <section class="stage-section container sketch-single" id="sketch" aria-label="Live p5.js sketch">
+      <div class="sketch-window">
+        <div class="window-bar"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>the-night-swim / sketch.js</span><span>900 × 900</span></div>
+        <div id="sketch-container" aria-label="Night portrait with interactive water and glowing plankton"></div>
+        <div class="sketch-caption"><span class="live-pill">Live p5.js sketch</span><span>Hold the mouse over the water and see what answers.</span></div>
+      </div>
+      <div class="control-strip" aria-label="Sketch controls">
+        <div><strong>Mouse move</strong><span>Eyes and bubbles</span></div>
+        <div><strong>Mouse hold</strong><span>Glow and ripples</span></div>
+        <div><strong>Hold D</strong><span>Dream palette</span></div>
+        <div><strong>R</strong><span>Reset the water</span></div>
+      </div>
+    </section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p>
+        <h2>When the water answers.</h2>
+        <p class="doc-intro">For this project I used a dream about swimming at night. In the story, I move my hands through dark water and tiny plankton light up around me. The light feels like an answer from the sea. I kept my self-portrait in the center and placed the water inside it, so the dream and the person experiencing it stay connected.</p>
+        <p>I joined the class later and was allowed to complete this assignment independently. I used my own portrait and story instead of exchanging them with a partner.</p>
+
+        <div class="visual-pair">
+          <figure><img src="assets/original-portrait.png" alt="Original self-portrait without glasses and with right-swept hair" width="900" height="900" loading="lazy"><figcaption>My original portrait from Mini Project 01.</figcaption></figure>
+          <figure><img src="assets/night-idle.png" alt="Night Swim portrait with dark water and moonlight" width="900" height="900" loading="lazy"><figcaption>The same portrait with the dream layer added.</figcaption></figure>
+        </div>
+
+        <h3>Interaction and meaning</h3>
+        <table class="interaction-table">
+          <thead><tr><th>Input</th><th>Response</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Move mouse</td><td>Eyes and bubbles follow</td><td>Looking around in the dark</td></tr>
+            <tr><td>Hold mouse</td><td>Plankton glow and ripples grow</td><td>The water reacting to touch</td></tr>
+            <tr><td>Independent motion</td><td>Plankton drift and waves loop</td><td>A world that continues without me</td></tr>
+            <tr><td>Hold D</td><td>Night changes to a warmer palette</td><td>The dream becoming less literal</td></tr>
+            <tr><td>Press R</td><td>Positions and ripples reset</td><td>Starting the moment again</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p>
+        <h2>How the sketch works.</h2>
+        <p><code>setup()</code> creates the canvas and colors once. <code>draw()</code> repeats the scene in a clear order. The portrait appears first, then the water and interactive details.</p>
+        <pre><code>function draw() {
+  updateDreamMode();
+  drawBackground();
+  drawBody();
+  drawFace();
+  drawHeadphones();
+  drawWater();
+  drawPlankton();
+  drawMouseMemory();
+  drawInterface();
+}</code></pre>
+
+        <h3>Variables and conditionals control the palette</h3>
+        <p>The sky, sea, and glow colors are stored as RGB variables. Holding D changes <code>dreamMode</code>. The conditional then assigns a warmer set of values.</p>
+        <pre><code>if (dreamMode) {
+  skyR = 70;
+  skyG = 65;
+  skyB = 105;
+  glowR = 255;
+  glowG = 183;
+  glowB = 143;
+} else {
+  skyR = 6;
+  skyG = 18;
+  skyB = 38;
+  glowR = 117;
+  glowG = 255;
+  glowB = 214;
+}</code></pre>
+
+        <h3>Variables create independent movement</h3>
+        <p>One loop creates eight plankton. The loop variable changes their speed, position, and size. Modulo wraps each dot back to the left after it crosses the right edge.</p>
+        <pre><code>for (let i = 0; i < 8; i++) {
+  let speed = 0.35 + (i % 3) * 0.15;
+  let x = (i * 137 + planktonTime * speed) % 940 - 20;
+  let y = 625 + (i % 4) * 65;
+  let size = 6 + (i % 4) * 2;
+  drawOnePlankton(x, y, size);
+}</code></pre>
+
+        <h3>Mouse press changes several parts at once</h3>
+        <p><code>mouseIsPressed</code> controls the plankton glow, expanding ripples, and the portrait's surprised mouth. Releasing the mouse returns the scene to its calm state.</p>
+        <pre><code>if (mouseIsPressed) {
+  rippleSize = (rippleSize + 3) % 180;
+  circle(mouseX, mouseY, rippleSize);
+} else {
+  rippleSize = 0;
+}</code></pre>
+        <p>The eyes and bubbles use <code>mouseX</code> and <code>mouseY</code>. The eye offsets are mapped to small ranges so the pupils stay inside the eyes.</p>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Planning and outcomes</p>
+        <h2>From portrait to dream.</h2>
+        <figure><img src="assets/planning-sketch.png" alt="Planning sketch showing the original portrait and the added night water layer" width="1200" height="900" loading="lazy"><figcaption>My planning sketch. The main rule was to keep the portrait recognizable and build the story around it.</figcaption></figure>
+
+        <div class="state-grid">
+          <figure><img src="assets/night-idle.png" alt="Calm night state" width="900" height="900" loading="lazy"><figcaption>Calm water</figcaption></figure>
+          <figure><img src="assets/mouse-glow.png" alt="Mouse press creating glowing plankton and ripples" width="900" height="900" loading="lazy"><figcaption>Mouse press</figcaption></figure>
+          <figure><img src="assets/dream-mode.png" alt="Warm dream palette while D is held" width="900" height="900" loading="lazy"><figcaption>Dream palette</figcaption></figure>
+        </div>
+
+        <h3>What I changed</h3>
+        <p>I placed the waterline at 560 pixels so it crosses the body without hiding the face. I also limited each ripple to 180 pixels before starting a new pulse. Holding D changes the palette only while the key is down, which avoids the rapid flipping that a keyboard toggle can cause.</p>
+        <p>There was no partner feedback for this solo version. I tested the sketch myself and checked that every control had a visible response. I also corrected the portrait after feedback about my likeness, removing the glasses and changing the hair to a right-side sweep.</p>
+        <figure class="figure-small"><img src="assets/interaction-demo.gif" alt="Animation of the night, glow, and dream states" width="700" height="700" loading="lazy"><figcaption>The three main states in one short demonstration.</figcaption></figure>
+      </section>
+
+      <section class="doc-section" id="reflection">
+        <p class="eyebrow">Documentation · Reflection</p>
+        <h2>What I took away.</h2>
+        <div class="reflection-item"><h3>Setup, draw, variables, and conditionals</h3><p>I learned that <code>setup()</code> builds the starting conditions while <code>draw()</code> keeps checking and rebuilding the scene. Global variables remember positions and colors between frames. Conditionals decide which version of the scene to show. The important part for me was giving each interaction both an active state and a way back to normal.</p></div>
+        <div class="reflection-item"><h3>From words to code</h3><p>My phrase for the story was "the water answered me." Code cannot express that idea directly, so I had to choose visible behaviors that suggest it. A press creates light, ripples spread from the cursor, and the mouth changes in surprise. These choices are my interpretation rather than a literal recording of the dream.</p></div>
+        <div class="reflection-item"><h3>Digital and real interaction</h3><p>A mouse gives position and a pressed state, but real swimming involves resistance, temperature, and movement through a larger space. A device that could recreate this better would be a shallow haptic water table. Dragging your fingers through real water would control the plankton while pressure and temperature sensors change their brightness. That would connect the digital image to the physical feeling of touch.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits">
+        <p class="eyebrow">Credits</p>
+        <h2>Sources.</h2>
+        <p>Course brief and lessons: <em>Interactive Memories and Dreams</em>, <em>Generative Art</em>, <em>Variables</em>, and <em>Comparisons and Interaction</em>, NYU Shanghai. Portrait base: my <a href="../mini-project-01/">Mini Project 01</a>. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>.</p>
+      </section>
+
+      <nav class="project-footer-nav" aria-label="Adjacent projects">
+        <a href="../mini-project-01/">← Previous: Mini Project 01</a>
+        <a href="../mini-project-03/">Next: Mini Project 03 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 02 · The Night Swim</strong>Interactive Memories and Dreams, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="sketch.js">p5.js source</a></div></div></footer>
+
+  <script src="p5.min.js"></script>
+  <script src="sketch.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>

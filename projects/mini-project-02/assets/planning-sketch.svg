@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#f5f0e6"/>
+  <text x="55" y="65" fill="#172c35" font-family="Comic Sans MS, Bradley Hand, cursive" font-size="31">THE NIGHT SWIM: PLANNING SKETCH</text>
+  <text x="55" y="100" fill="#496068" font-family="monospace" font-size="17">Keep the portrait. Add a dream around it.</text>
+  <rect x="50" y="135" width="500" height="640" rx="12" fill="#fffdf8" stroke="#172c35" stroke-width="2"/>
+  <rect x="650" y="135" width="500" height="640" rx="12" fill="#071226" stroke="#172c35" stroke-width="2"/>
+  <text x="80" y="175" fill="#375ba8" font-family="monospace" font-size="16">01 / ORIGINAL PORTRAIT</text>
+  <text x="680" y="175" fill="#75ffda" font-family="monospace" font-size="16">02 / ADD THE MEMORY</text>
+  <g fill="none" stroke="#263746" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="385" rx="122" ry="150"/>
+    <path d="M181 347Q160 245 250 210Q350 165 414 252L419 350L383 309Q335 278 300 310Q235 335 215 352Z" fill="#dce1df"/>
+    <path d="M225 260Q310 195 380 250M265 215L292 303" stroke-width="4"/>
+    <ellipse cx="178" cy="397" rx="28" ry="40"/>
+    <ellipse cx="422" cy="397" rx="28" ry="40"/>
+    <ellipse cx="252" cy="382" rx="28" ry="13"/>
+    <ellipse cx="348" cy="382" rx="28" ry="13"/>
+    <circle cx="252" cy="382" r="9" fill="#263746"/>
+    <circle cx="348" cy="382" r="9" fill="#263746"/>
+    <path d="M303 402L294 432Q306 442 316 432M270 466Q300 490 330 466"/>
+    <path d="M260 520V574M340 520V574M171 752L186 638Q195 600 254 577H346Q405 600 414 638L429 752"/>
+    <path d="M242 580L280 608L225 694M358 580L320 608L375 694"/>
+    <path d="M217 614Q300 718 383 614" stroke-width="13"/>
+    <rect x="202" y="643" width="40" height="75" rx="14"/>
+    <rect x="358" y="643" width="40" height="75" rx="14"/>
+    <circle cx="300" cy="675" r="31"/>
+    <rect x="277" y="652" width="46" height="46"/>
+  </g>
+  <g fill="none" stroke="#dce8df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="900" cy="385" rx="122" ry="150"/>
+    <path d="M781 347Q760 245 850 210Q950 165 1014 252L1019 350L983 309Q935 278 900 310Q835 335 815 352Z" fill="#1c1f27"/>
+    <path d="M825 260Q910 195 980 250M865 215L892 303" stroke-width="4"/>
+    <ellipse cx="778" cy="397" rx="28" ry="40"/>
+    <ellipse cx="1022" cy="397" rx="28" ry="40"/>
+    <ellipse cx="852" cy="382" rx="28" ry="13"/>
+    <ellipse cx="948" cy="382" rx="28" ry="13"/>
+    <circle cx="852" cy="382" r="9" fill="#dce8df"/>
+    <circle cx="948" cy="382" r="9" fill="#dce8df"/>
+    <path d="M903 402L894 432Q906 442 916 432M885 455Q900 440 915 455Q925 475 900 482Q875 475 885 455"/>
+    <path d="M860 520V574M940 520V574M771 752L786 638Q795 600 854 577H946Q1005 600 1014 638L1029 752"/>
+    <path d="M842 580L880 608L825 694M958 580L920 608L975 694"/>
+    <path d="M817 614Q900 718 983 614" stroke-width="13"/>
+    <rect x="802" y="643" width="40" height="75" rx="14"/>
+    <rect x="958" y="643" width="40" height="75" rx="14"/>
+    <circle cx="900" cy="675" r="31"/>
+    <rect x="877" y="652" width="46" height="46"/>
+  </g>
+  <circle cx="1030" cy="245" r="54" fill="#f1dfa6"/>
+  <circle cx="1030" cy="245" r="76" fill="none" stroke="#75ffda" stroke-width="2" opacity=".35"/>
+  <path d="M650 552H1150V775H650Z" fill="#0b3d52" opacity=".88"/>
+  <path d="M650 552Q690 570 730 552T810 552T890 552T970 552T1050 552T1130 552" fill="none" stroke="#75ffda" stroke-width="3" opacity=".7"/>
+  <g fill="#75ffda">
+    <circle cx="710" cy="630" r="7"/><circle cx="1080" cy="610" r="6"/><circle cx="800" cy="700" r="8"/><circle cx="1015" cy="730" r="5"/>
+  </g>
+  <g fill="none" stroke="#75ffda" opacity=".35">
+    <circle cx="710" cy="630" r="20"/><circle cx="1080" cy="610" r="18"/><circle cx="800" cy="700" r="24"/><circle cx="1015" cy="730" r="15"/>
+  </g>
+  <path d="M570 435H625" stroke="#dc6b59" stroke-width="4" stroke-linecap="round"/>
+  <path d="M610 420L628 435L610 450" fill="none" stroke="#dc6b59" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="815" fill="#172c35" font-family="Comic Sans MS, Bradley Hand, cursive" font-size="22">Mouse press = light + ripples + surprise</text>
+  <text x="665" y="815" fill="#172c35" font-family="Comic Sans MS, Bradley Hand, cursive" font-size="22">D = dream palette / R = reset</text>
+  <text x="55" y="865" fill="#496068" font-family="monospace" font-size="16">Portrait stays recognizable. Water, plankton, and bubbles tell the story.</text>
+</svg>
