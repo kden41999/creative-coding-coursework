@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Luma Dance Party, five instances of an original self-contained object dancer class."><meta name="theme-color" content="#172c35"><link rel="canonical" href="https://kden41999.github.io/creative-coding-coursework/projects/mini-project-07/"><title>Luma Dance Party | Mini Project 07</title><link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header"><div class="nav-inner"><a class="brand" href="../../index.html"><span class="brand-mark">A/N</span><span class="brand-copy"><strong>Aitole Nurakhan</strong><small>Creative Coding Lab · NYU Shanghai</small></span></a><nav class="nav-links"><a href="../../index.html#projects" aria-current="page">Projects</a><a class="nav-repo" href="https://github.com/kden41999/creative-coding-coursework" target="_blank" rel="noopener">GitHub ↗</a></nav></div></header>
+  <main>
+    <section class="project-hero compact"><div class="container"><nav class="breadcrumbs"><a href="../../index.html">Portfolio</a><span>/</span><span>Mini Project 07</span></nav><p class="eyebrow">Object Dancers</p><h1 class="project-title">Luma Dance Party</h1><p class="project-subtitle">Five instances of one original dancer class, each with its own rhythm, color, and gestures.</p></div></section>
+    <nav class="action-nav"><a href="#sketch"><strong>01 · Live Party</strong><span>Meet the Luma dancers</span></a><a href="#documentation"><strong>02 · Documentation</strong><span>Class design and code</span></a><a href="#process"><strong>03 · Process</strong><span>Reflection and animation</span></a><a href="https://github.com/kden41999/creative-coding-coursework/blob/main/projects/mini-project-07/sketch.js" target="_blank" rel="noopener"><strong>04 · Source Code</strong><span>Open sketch.js</span></a></nav>
+
+    <section class="stage-section container sketch-single" id="sketch"><div class="sketch-window"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>luma-dance-party / sketch.js</span><span>800 × 500</span></div><div id="sketch-container" aria-label="Five colorful Luma dancers bouncing and swinging their arms"></div><div class="sketch-caption"><span class="live-pill">Live p5.js sketch</span><span>Hold the mouse to make every dancer move faster.</span></div></div><div class="control-strip"><div><strong>Class</strong><span>LumaDancer</span></div><div><strong>Array</strong><span>Five instances</span></div><div><strong>Methods</strong><span>update() and display()</span></div><div><strong>Hold mouse</strong><span>Raise the energy</span></div></div></section>
+
+    <article class="documentation container doc-single">
+      <section class="doc-section" id="documentation">
+        <p class="eyebrow">Documentation · Concept</p><h2>One blueprint, five dancers.</h2>
+        <p class="doc-intro">LumaDancer is a small fantastical performer with a round body, a crown, and long swinging arms. Every instance receives only a starting position. Its phase, step, size, and color are chosen inside the constructor, so the five dancers share a design but do not move in perfect synchronization. Holding the mouse increases their arm speed.</p>
+        <div class="visual-pair"><figure><img src="assets/luma.png" alt="Five Luma dancers on a dark dance floor" width="800" height="500" loading="lazy"><figcaption>Five instances of the same class.</figcaption></figure><figure><img src="assets/luma.gif" alt="Animation of the Luma dancers moving" width="800" height="500" loading="lazy"><figcaption>Bouncing, swaying, and arm gestures.</figcaption></figure></div>
+      </section>
+
+      <section class="doc-section" id="code">
+        <p class="eyebrow">Documentation · Code</p><h2>A self-contained dancer class.</h2>
+        <p>The constructor takes only <code>startX</code> and <code>startY</code>, as required for the shared dance party. All other properties belong to the object itself.</p>
+        <pre><code>constructor(startX, startY) {
+  this.startX = startX;
+  this.startY = startY;
+  this.phase = random(TWO_PI);
+  this.step = random(0.8, 1.2);
+  this.size = random(60, 75);
+  this.energy = 1;
+}</code></pre>
+        <p>The outside sketch does not call any special movement functions. It only updates and displays every object in the array.</p>
+        <pre><code>for (let i = 0; i < dancers.length; i++) {
+  dancers[i].update();
+  dancers[i].display();
+}</code></pre>
+        <p><code>update()</code> changes position and energy. <code>display()</code> handles the body and calls <code>drawArm(side)</code> twice. The arm method, colors, phase, and motion calculations are all inside the class. The dancer stays below 200 pixels in both dimensions.</p>
+      </section>
+
+      <section class="doc-section" id="process">
+        <p class="eyebrow">Process · Reflection</p><h2>Writing a class that can join another sketch.</h2>
+        <div class="reflection-item"><h3>Why should the class avoid outside code?</h3><p>A self-contained class can be copied into the shared party sketch without also finding its global variables or helper functions. If the color or arm drawing depended on code elsewhere, the dancer could break as soon as it moved into another file.</p></div>
+        <div class="reflection-item"><h3>What is challenging about harmonizing with other people's code?</h3><p>Everyone needs to agree on the same constructor arguments and essential methods. The dancers also share space, so size and movement need limits. A feature that works in my own sketch may not work in the group sketch if it requires an extra parameter or an outside function.</p></div>
+        <div class="reflection-item"><h3>How do modularity and reusability apply to LumaDancer?</h3><p>The class is a module that contains both properties and behavior. I can reuse it with <code>new LumaDancer(x, y)</code> to make another performer without rewriting its movement or appearance. The array then lets one loop operate on every instance, while each object keeps its own phase, size, and color.</p></div>
+      </section>
+
+      <section class="doc-section" id="credits"><p class="eyebrow">Credits</p><h2>Sources.</h2><p>Course brief and lessons: <em>Object Dancers</em>, <em>OOP: Classes</em>, and <em>OOP + Arrays</em>, NYU Shanghai. Technical reference: <a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js reference</a>. The dancer design and drawings were made from original geometric shapes.</p></section>
+      <nav class="project-footer-nav"><a href="../mini-project-06/">← Previous: Mini Project 06</a><a href="../../index.html#projects">Back to all projects →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>Mini Project 07 · Luma Dance Party</strong>Object Dancers, 2026.</p><div class="footer-links"><a href="../../index.html">Portfolio home</a><a href="sketch.js">p5.js source</a></div></div></footer>
+  <script src="p5.min.js"></script><script src="sketch.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      let canvas = document.querySelector("canvas");
+      let container = document.getElementById("sketch-container");
+      container.appendChild(canvas);
+    });
+  </script>
+</body>
+</html>
